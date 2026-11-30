@@ -4,8 +4,14 @@ All notable changes to this project will be documented in this file.
 
 ## Unreleased
 
+### Security
+
+- Moved every repository reference from the former account name `unmatched785` to `nobadwordss`, including the URL the one-line launcher downloads at runtime. GitHub only redirects a renamed account's URLs until someone registers the old name, so leaving the old name in place could have let a third party serve a different script to the launcher.
+
 ### Changed
 
+- Rewrote the README around a quick start, a read-before-you-run option, an undo section, FAQ and troubleshooting.
+- Added a Korean README (`README.ko.md`).
 - Aligned the documented one-line launcher with the bootstrap behavior by pointing users to the latest `main` script instead of a version-pinned raw URL.
 - Replaced the startup administrator relaunch confirmation dialog with concise console status lines before the Windows UAC prompt.
 
@@ -88,7 +94,7 @@ All notable changes to this project will be documented in this file.
 
 ### Notes
 
-- This is a stabilization patch for `0.4.0`. The main user-facing goal is to make `irm https://raw.githubusercontent.com/unmatched785/SimpleOrigin-Brave-Debloat/main/SimpleOrigin.ps1 | iex` behave consistently across desktops and laptops.
+- This is a stabilization patch for `0.4.0`. The main user-facing goal is to make `irm https://raw.githubusercontent.com/nobadwordss/SimpleOrigin-Brave-Debloat/main/SimpleOrigin.ps1 | iex` behave consistently across desktops and laptops.
 
 ## 0.4.0 - 2026-04-20
 
@@ -104,4 +110,4 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-- Fixed the one-line launcher bootstrap used by `irm https://raw.githubusercontent.com/unmatched785/SimpleOrigin-Brave-Debloat/main/SimpleOrigin.ps1 | iex` so the temp-file UTF-8 write path no longer throws a PowerShell parser error during raw launches.
+- Fixed the one-line launcher bootstrap used by `irm https://raw.githubusercontent.com/nobadwordss/SimpleOrigin-Brave-Debloat/main/SimpleOrigin.ps1 | iex` so the temp-file UTF-8 write path no longer throws a PowerShell parser error during raw launches.
