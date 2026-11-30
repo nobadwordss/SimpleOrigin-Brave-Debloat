@@ -3,7 +3,7 @@ param(
     [switch]$Bootstrap
 )
 
-$script:repoOwner = 'unmatched785'
+$script:repoOwner = 'nobadwordss'
 $script:repoName = 'SimpleOrigin-Brave-Debloat'
 $script:scriptFileName = 'SimpleOrigin.ps1'
 $script:tempFolderName = 'SimpleOrigin-Brave-Debloat'

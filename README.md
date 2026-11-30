@@ -1,179 +1,115 @@
-# Simple Origin - Brave Debloat
+# Simple Origin — Brave Debloat
+
+**Make regular Brave clean and quiet in one click — no binary patching, just official policies.**
+
+[English](./README.md) | [한국어](./README.ko.md)
 
 ![License](https://img.shields.io/badge/license-MIT-97CA00?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D4?style=flat-square)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE?style=flat-square)
-![Latest Release](https://img.shields.io/github/v/release/unmatched785/SimpleOrigin-Brave-Debloat?display_name=tag&style=flat-square)
-![Repo Stars](https://img.shields.io/github/stars/unmatched785/SimpleOrigin-Brave-Debloat?style=flat-square)
-![Verify build](https://img.shields.io/github/actions/workflow/status/unmatched785/SimpleOrigin-Brave-Debloat/verify-build.yml?branch=main&label=build&style=flat-square)
+![Latest Release](https://img.shields.io/github/v/release/nobadwordss/SimpleOrigin-Brave-Debloat?display_name=tag&style=flat-square)
+![Repo Stars](https://img.shields.io/github/stars/nobadwordss/SimpleOrigin-Brave-Debloat?style=flat-square)
+![Verify build](https://img.shields.io/github/actions/workflow/status/nobadwordss/SimpleOrigin-Brave-Debloat/verify-build.yml?branch=main&label=build&style=flat-square)
 
-`SimpleOrigin-Brave-Debloat` is a Windows PowerShell GUI for configuring **Brave managed policies** on **regular Brave**.
+![Simple Origin screenshot](./simpleorigin.png)
 
-It gives you:
+- **Pick a preset, click Apply, restart Brave.** Wallet, Rewards, VPN, Leo AI, News and other extras can be turned off in seconds.
+- **Uses only official Brave / Chromium managed policies.** Nothing in Brave itself is patched or replaced, so browser updates keep working.
+- **Fully reversible.** One button removes every policy this tool wrote.
 
-- one-by-one policy toggles
-- preset-based setup for common configurations
-- a `Clear Checks` action to uncheck everything without writing changes
-- screen-aware window sizing with scroll support for smaller laptop displays
-- DNS-over-HTTPS presets
-- import/export for repeatable setups
-- a **self-healing one-line launcher** for `irm ... | iex`
+## Quick start
 
-![simpleorigin](./simpleorigin.png)
-
-## One-line launch
-
-Open PowerShell as **Administrator**, then run:
+Open **PowerShell as Administrator** and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/unmatched785/SimpleOrigin-Brave-Debloat/main/SimpleOrigin.ps1|iex
+irm https://raw.githubusercontent.com/nobadwordss/SimpleOrigin-Brave-Debloat/main/SimpleOrigin.ps1 | iex
 ```
 
-This launcher tracks the latest `main` build. See [releases](https://github.com/unmatched785/SimpleOrigin-Brave-Debloat/releases) for release notes and older version snapshots.
+Then pick a preset, click **Apply**, and restart Brave.
 
-### What makes this safer than a plain raw-script launch
+### Prefer to read the script first? (recommended for the cautious)
 
-Simple Origin - Brave Debloat now includes a bootstrap path for `irm ... | iex` execution.
-
-If it detects that it was launched directly from memory instead of from a file, it will:
-
-1. download the latest `main` copy to `%TEMP%\SimpleOrigin-Brave-Debloat\SimpleOrigin.ps1`
-2. write that copy as UTF-8 without BOM so `irm ... | iex` and file relaunch use the same script bytes
-3. unblock it if needed
-4. relaunch from the temp file with `-ExecutionPolicy Bypass`
-
-This reduces the encoding and parser issues that sometimes appear on other Windows laptops when raw PowerShell scripts are executed directly.
-
-Release history is tracked in [CHANGELOG.md](./CHANGELOG.md).
-
-## What this project is
-
-Simple Origin - Brave Debloat is a **policy UI for regular Brave**.
-
-Its goal is to get close to **Brave Origin-like feature reduction** using **officially supported Brave / Chromium policy surfaces**.
-
-It does **not** patch Brave binaries, and it does **not** try to reproduce the separate standalone Brave Origin build.
-
-## Why the Brave Origin context matters
-
-Brave Origin itself is an official minimal Brave variant / upgrade.
-
-Simple Origin - Brave Debloat is **not** that product. This repo exists for users who want a cleaner, more controlled **regular Brave** setup through managed policies, while staying on the documented configuration path that Brave already supports.
-
-## Included presets
-
-### Origin - Recommended
-
-The recommended preset for most users.
-
-It gives you the closest **Brave Origin-like debloat** behavior available through managed policies on regular Brave.
-
-### Origin + Hardening
-
-A privacy-oriented preset that combines Origin-like debloating with practical privacy hardening.
-
-### Hardening
-
-A practical privacy hardening preset for regular Brave. It avoids high-friction lock-down policies while still adding stronger telemetry and network privacy controls.
-
-### Custom
-
-Manual mode. Choose each policy toggle yourself.
-
-## Write scope behavior
-
-**Recommended default: User (HKCU).**
-
-Use **User (HKCU) - Recommended** for most personal PCs. Use **Machine (HKLM)** only when you intentionally want system-wide Brave policy for all users on the device.
-
-The app requires administrator rights on launch. Brave managed policy keys can inherit restrictive Windows registry ACLs, including under HKCU, so running elevated is the most reliable path.
-
-For the keys managed by this tool, **Apply** tries to make the selected scope authoritative by:
-
-1. writing the selected state to the chosen scope
-2. clearing the same managed keys from the other scope when possible
-
-This helps avoid stale mixed HKCU/HKLM states where the UI says one thing but Brave still prefers another because of policy precedence.
-
-## DNS over HTTPS presets
-
-Included presets:
-
-- Manual
-- Cloudflare (1.1.1.1)
-- Cloudflare Security (1.1.1.2)
-- Cloudflare Family (1.1.1.3)
-- Quad9 Secure (9.9.9.9)
-- Google Public DNS (8.8.8.8)
-- NextDNS Public
-- NextDNS Custom Profile
-
-Selecting a DNS preset fills the template URL and switches the UI mode to `custom`.
-
-## Policy coverage and limits
-
-This project is **managed-policy first**.
-
-That means:
-
-- it only exposes settings that map cleanly to Brave / Chromium policy
-- it intentionally avoids pretending that every Brave setting has a safe policy equivalent
-- it prefers correctness over adding fake toggles
-
-### Important note about Brave Shields
-
-This project intentionally **does not** expose a fake global **Disable Brave Shields** toggle.
-
-The Brave policy surface for Shields uses **site lists**, not a true global on/off policy.
-
-A future release may add a **site-specific Shields allow/disable list editor**, but that is separate from a global toggle.
-
-### High-friction toggles
-
-Some policy keys are intentionally kept out of the recommended presets because they can break expected browser workflows or add stronger restrictions, such as:
-
-- disabling Safe Browsing
-- disabling the password manager or autofill
-- disabling browser sign-in or sync
-- forcing or disabling Incognito mode
-- disabling printing or developer tools
-
-They are still available for `Custom` setups, but they are kept out of the default recommendations.
-
-## Compatibility
-
-Brave supports Chromium policies plus Brave-specific policies, but **policy availability depends on Brave version**.
-
-Because of that:
-
-- some Brave-specific policies only work on newer Brave builds
-- `brave://policy` is the best place to verify what actually took effect
-- unsupported policy keys may not show up or may simply be ignored
-
-## Local launch
-
-If you already downloaded the file manually, open PowerShell as **Administrator** in the same folder and run:
+Running remote code as Administrator deserves a second look. You can download, read and then run it:
 
 ```powershell
+# 1. Download
+irm https://raw.githubusercontent.com/nobadwordss/SimpleOrigin-Brave-Debloat/main/SimpleOrigin.ps1 -OutFile SimpleOrigin.ps1
+
+# 2. Read it
+notepad .\SimpleOrigin.ps1
+
+# 3. Run it (from an Administrator PowerShell in the same folder)
 powershell -ExecutionPolicy Bypass -File .\SimpleOrigin.ps1
 ```
 
-## Safety notes
+To run a **specific version**, replace `main` in step 1 with a release tag such as `0.6.0`. See [Releases](https://github.com/nobadwordss/SimpleOrigin-Brave-Debloat/releases) and the [Changelog](./CHANGELOG.md).
 
-- Light theme is the default.
-- Dark mode is optional via the top-right theme button.
-- The app requires administrator rights on launch.
-- Restart Brave after applying settings.
-- Verify results in `brave://policy` if needed.
-- **Reset Managed Policies** removes the Brave policy values touched by this tool from both HKCU and HKLM.
-- If you decline elevation, the app exits without applying policy changes.
-- This tool does not modify Brave binaries and does not try to impersonate the separate Brave Origin product.
+> The one-line launcher always runs the latest `main` build. When launched from memory, it saves a copy to `%TEMP%\SimpleOrigin-Brave-Debloat\` and relaunches from that file to avoid encoding problems on some Windows setups.
+
+## Presets
+
+| Preset | Who it's for |
+|---|---|
+| **Origin — Recommended** | Most people. The closest Brave Origin-like debloat that managed policies allow. |
+| **Origin + Hardening** | Debloat plus practical privacy hardening. |
+| **Hardening** | Stronger telemetry and network privacy, without the extras removal. |
+| **Custom** | Choose every toggle yourself. |
+
+Also included: DNS-over-HTTPS presets (Cloudflare, Cloudflare Security/Family, Quad9, Google, NextDNS public or your own profile), import/export of your setup, and a **Clear Checks** button that unchecks everything without writing anything.
+
+## Undo everything
+
+Click **Reset Managed Policies**. It removes every Brave policy value this tool touched, from both HKCU and HKLM. Restart Brave afterward.
+
+To see what is currently applied, open `brave://policy`.
+
+## How it works
+
+The tool writes Brave policy values to the Windows registry:
+
+- `HKCU\SOFTWARE\Policies\BraveSoftware\Brave` — **User scope, recommended** for personal PCs
+- `HKLM\SOFTWARE\Policies\BraveSoftware\Brave` — Machine scope, for every user on the device
+
+When you click **Apply**, the selected scope becomes authoritative. The tool writes your choices there and clears the same keys from the other scope, so a stale HKCU/HKLM mix can't silently override what the UI shows.
+
+It does **not** modify Brave's files and is **not** the separate official Brave Origin build. It aims to get regular Brave as close to that experience as the documented policy surface allows.
+
+## FAQ
+
+**Why does it need Administrator rights?**
+Brave policy keys can inherit restrictive registry permissions, even under HKCU. Running elevated is the only reliable way to write them. If you decline the UAC prompt, the app exits without changing anything.
+
+**Brave now says "Managed by your organization". Is that normal?**
+Yes. Brave shows this whenever any policy is set. It disappears after **Reset Managed Policies**.
+
+**Why is there no "Disable Shields" switch?**
+Brave's Shields policy only works with per-site lists. There is no true global on/off policy, and this project doesn't add toggles that don't really work. A per-site Shields list editor is on the roadmap.
+
+**Why aren't some toggles in the recommended presets?**
+Some policies can break normal browsing: disabling Safe Browsing, the password manager, autofill, sign-in/sync, Incognito, printing or developer tools. They are available in **Custom** but left out of the presets.
+
+**Does it work on macOS or Linux?**
+Not yet. It is Windows 10/11 only.
+
+## Troubleshooting
+
+- **A setting didn't take effect.** Fully restart Brave, then check `brave://policy`. Policy support depends on the Brave version; unsupported keys are ignored, and some Brave-specific policies need newer builds.
+- **"Running scripts is disabled on this system".** Use the one-liner above, or the `-ExecutionPolicy Bypass -File` command from the read-first steps.
+- **Text looks garbled or a parser error appears.** Use the read-first method so the script runs from a file.
+
+## Contributing
+
+Issues and pull requests are welcome.
+
+The source lives in `src/`. `SimpleOrigin.ps1` is generated from it. After editing `src/`, run `.\Compile.ps1` and commit both. CI checks that they match.
 
 ## Roadmap
 
-Near-term follow-up items:
+- Clearer reporting when HKCU and HKLM disagree
+- Per-site Brave Shields list editor
+- Per-policy minimum Brave version notes
+- An optional **experimental** layer for Brave settings that have no managed policy
 
-- better mixed-scope conflict reporting
-- site-specific Brave Shields list management
-- clearer per-policy compatibility / minimum-version notes
-- possible future **experimental** layer for non-policy Brave settings that cannot be enforced safely through managed policies
+## License
+
+[MIT](./LICENSE)
